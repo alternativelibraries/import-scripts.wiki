@@ -1,11 +1,11 @@
 *Steps for doing an import*
-# Run the script, get a pmb marc xml file output. If you're doing things properly you'd inspect the file to make sure things look alright, but I'm way past done with proper!
-# Login to PMB (alternativelibraries.org/pmb), go to the Administration tab at the top, choose the Conversions/Export option from the left hand menu, and then choose the "Conversion of external files" option in the top menu.
-# Choose the xml exported by the script as your File to convert, choose "pmb-XML MARC -> MARC ISO2709" at your Type of conversion, leave the encoding detection on automatic, then click Start conversion.
-# Wait while the conversion runs (I just did 1208 records and it took a minute or two).
-5) Assuming there are no errors produced, choose "Start importing items from this file", leave the import function set to the default defined in the parameters, and then click Complete conversion stage.
-6) On the importing items page, the only things to change from the defaults are the location for the items, and to change the Material Types, Statistical codes, and Sections to be Owner's code. Then click Next.
-7) Wait while the import runs. This one takes longer. 1208 records in around 8 minutes. Errors here are expected. For records without ISBNs, records that already exist in other libraries, or items that have already been imported (earlier test imports for the library that is now being imported for real).
+1. Run the script, get a pmb marc xml file output. If you're doing things properly you'd inspect the file to make sure things look alright, but I'm way past done with proper!
+1. Login to PMB (alternativelibraries.org/pmb), go to the Administration tab at the top, choose the Conversions/Export option from the left hand menu, and then choose the "Conversion of external files" option in the top menu.
+1. Choose the xml exported by the script as your File to convert, choose "pmb-XML MARC -> MARC ISO2709" at your Type of conversion, leave the encoding detection on automatic, then click Start conversion.
+1. Wait while the conversion runs (I just did 1208 records and it took a minute or two).
+1. Assuming there are no errors produced, choose "Start importing items from this file", leave the import function set to the default defined in the parameters, and then click Complete conversion stage.
+1. On the importing items page, the only things to change from the defaults are the location for the items, and to change the Material Types, Statistical codes, and Sections to be Owner's code. Then click Next.
+1. Wait while the import runs. This one takes longer. 1208 records in around 8 minutes. Errors here are expected. For records without ISBNs, records that already exist in other libraries, or items that have already been imported (earlier test imports for the library that is now being imported for real).
 
 The import is complete! You can go to the cataloging tab and choose Recent records to see books that got imported.
 

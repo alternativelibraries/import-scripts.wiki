@@ -8,7 +8,9 @@
 1. Wait while the conversion runs (I just did 1208 records and it took a minute or two).
 
 1. Assuming there are no errors produced, choose "Start importing items from this file", leave the import function set to the default defined in the parameters, and then click Complete conversion stage.
+
 1. On the importing items page, the only things to change from the defaults are the location for the items, and to change the Material Types, Statistical codes, and Sections to be Owner's code. Then click Next.
+
 1. Wait while the import runs. This one takes longer. 1208 records in around 8 minutes. Errors here are expected. For records without ISBNs, records that already exist in other libraries, or items that have already been imported (earlier test imports for the library that is now being imported for real).
 
 The import is complete! You can go to the cataloging tab and choose Recent records to see books that got imported.
@@ -16,8 +18,10 @@ The import is complete! You can go to the cataloging tab and choose Recent recor
 Now the final step is to run an SQL query on the PMB database to manually copy the id for the shelf/section of all the items from the notes column to the section column. This value wasn't properly handled through the automated import for some reason and this was the workaround.
 
 *How to the notes -> sections SQL query workaround*
-1) login the amuse account at bureau.koumbit.net
-2) click on PhpMyAdmin on the left hand menu, click the _pmb database on the left hand side, click the Structure tab and choose the exemplaires table, then click the SQL tab on the top.
+1. login the amuse account at bureau.koumbit.net
+
+1. click on PhpMyAdmin on the left hand menu, click the _pmb database on the left hand side, click the Structure tab and choose the exemplaires table, then click the SQL tab on the top.
+
 [Optional step 2.5: before clicking the SQL tab, click the Search tab and enter the id of the library you imported into expl_location. This is item info on all the books that were just imported. You can verify that expl_section is all 33, the id for "unknown" which is the problem with the import that we're fixing, and that the expl_note is various correct section ids]
 3) Paste the following query into the main box:
 UPDATE `exemplaires` SET `expl_section`=`expl_note`; and click Go!
